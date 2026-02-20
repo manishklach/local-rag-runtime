@@ -1,208 +1,246 @@
-# Local RAG Runtime
 
-Local offline Retrieval-Augmented Generation (RAG) runtime for grounding LLM responses on private documents using local embeddings and Ollama-hosted models.
+# Local RAG Runtime  
+### Private Document Intelligence + Grounded LLM Inference (Fully Local)
 
-This project enables fully private document intelligence by combining local vector retrieval with local LLM inference — no cloud dependencies.
+A production-grade Retrieval Augmented Generation (RAG) runtime that enables private, offline querying of local documents using open‑source LLMs.
+
+This system ingests PDFs, text files, and research documents, builds vector embeddings, and provides grounded answers via both CLI and Web UI interfaces.
 
 ---
 
-## 🚀 Overview
+## 🚀 Key Features
 
-Traditional LLMs hallucinate when operating without domain grounding.
+• 100% Local — No cloud dependencies  
+• Private document ingestion  
+• Vector similarity retrieval  
+• Citation-aware responses  
+• Grounded LLM inference  
+• Web-based chat interface  
+• Windows / Linux compatible  
 
-This runtime solves that by introducing a local Retrieval-Augmented Generation (RAG) pipeline:
+---
+
+## 🧠 Architecture
 
 User Query  
 ↓  
-Vector Retrieval (Embeddings)  
+Retriever (Chroma Vector DB)  
 ↓  
-Context Injection  
+Relevant Context Chunks  
 ↓  
-Local LLM (Ollama / Mistral)  
+Prompt Grounding Layer  
 ↓  
-Grounded Response  
-
-All computation runs locally.
+LLM Inference (Ollama / Mistral)  
+↓  
+Answer + Sources  
 
 ---
 
-## 🧠 Key Capabilities
-
-- Private document intelligence
-- Offline LLM inference
-- Grounded response generation
-- Local embedding pipeline
-- Vector similarity retrieval
-- Patent / research / architecture querying
-- Zero cloud data exposure
-
----
-
-## 🏗 Architecture
-
-Components:
-
-**Embedding Model**  
-sentence-transformers/all-MiniLM-L6-v2
-
-**Vector Database**  
-ChromaDB (local persistent store)
-
-**LLM Runtime**  
-Ollama serving Mistral
-
-**Retrieval Layer**  
-LangChain similarity search
-
----
-
-## 📂 Repo Structure
+## 📂 Repository Structure
 
 local-rag-runtime/
 │
-├── data/              # Place PDFs here
-├── vector_db/         # Auto-generated embeddings
+├── ingest.py              # Document ingestion pipeline  
+├── chat.py                # CLI chat interface  
+├── rag_engine.py          # Retrieval + grounding logic  
+├── webui.py               # Gradio browser UI  
 │
-├── ingest.py          # Document ingestion pipeline
-├── chat.py            # Interactive RAG interface
-├── requirements.txt
-├── README.md
-└── .gitignore
+├── vector_db/             # Embedding storage  
+├── data/                  # Source documents  
+│
+├── requirements.txt  
+└── README.md  
 
 ---
 
-## ⚙️ Setup (Windows)
+## ⚙️ Installation
 
-### 1️⃣ Install Ollama
+### 1️⃣ Clone Repo
 
-https://ollama.com/download
-
-Verify:
-
-ollama --version
+git clone https://github.com/manishklach/local-rag-runtime.git  
+cd local-rag-runtime
 
 ---
 
-### 2️⃣ Pull Model
+### 2️⃣ Create Virtual Environment
 
-ollama pull mistral
-
----
-
-### 3️⃣ Create Python Environment
+Windows:
 
 python -m venv venv  
-venv\Scripts\activate
+venv\Scripts\activate  
+
+Linux / Mac:
+
+python3 -m venv venv  
+source venv/bin/activate  
 
 ---
 
-### 4️⃣ Install Dependencies
+### 3️⃣ Install Dependencies
 
 pip install -r requirements.txt
 
----
+Manual install (if needed):
 
-### 5️⃣ Add Documents
-
-Place PDFs into:
-
-/data
-
-Example:
-
-- Patent specs
-- Research papers
-- Architecture docs
+pip install langchain  
+pip install langchain-chroma  
+pip install langchain-huggingface  
+pip install sentence-transformers  
+pip install gradio  
+pip install chromadb  
+pip install requests  
 
 ---
 
-### 6️⃣ Build Vector Database
+## 🤖 Install Local LLM (Ollama)
+
+Download: https://ollama.com
+
+Pull model:
+
+ollama pull mistral
+
+Start runtime:
+
+ollama serve
+
+---
+
+## 📥 Document Ingestion
+
+Place files inside:
+
+data/
+
+Run ingestion:
 
 python ingest.py
 
 This will:
 
-- Extract text
-- Chunk documents
-- Generate embeddings
-- Persist vector DB
+• Split documents into chunks  
+• Generate embeddings  
+• Store vectors in Chroma DB  
 
 ---
 
-### 7️⃣ Run Chat Interface
+## 💬 CLI Chat
 
 python chat.py
 
 Example queries:
 
-Explain the GPU suspend resume architecture.  
-Summarize my patent contribution.  
-What problem does my runtime solve?
+Explain the snapshot pipeline.  
+How does UVM paging work?  
+Describe GPU suspend lifecycle.  
 
 ---
 
-## 🔍 Retrieval Pipeline
+## 🌐 Web UI Chat
 
-1. Query embedding generated  
-2. Similarity search (top-k chunks)  
-3. Context injection into prompt  
-4. Local Mistral inference  
-5. Grounded response output  
+Launch browser interface:
 
----
+python webui.py
 
-## 🔐 Privacy Model
+Open:
 
-All components run locally:
+http://127.0.0.1:7860
 
-- Documents never leave machine
-- Embeddings stored locally
-- LLM inference offline
-- No external APIs
+Features:
 
-Suitable for:
-
-- Enterprise IP
-- Patent drafts
-- Research archives
-- Financial documents
+• Chat interface  
+• Grounded responses  
+• Source attribution  
 
 ---
 
-## 🧩 Future Extensions
+## 📊 Retrieval Quality
+
+Current retrieval stack includes:
+
+• Sentence‑Transformer embeddings  
+• Top‑K similarity search  
+• Context concatenation  
+• Prompt grounding  
+• Source tracking  
+
+---
+
+## 🔒 Privacy Model
+
+All processing occurs locally:
+
+• Documents never leave machine  
+• No external LLM APIs  
+• Air‑gapped capable  
+
+---
+
+## 🏷️ Releases
+
+| Version | Features |
+|--------|----------|
+| v0.1 | CLI RAG pipeline |
+| v0.2 | Web UI + citation retrieval |
+| v0.3 | Streaming + chat memory (planned) |
+| v1.0 | Enterprise runtime |
+
+---
+
+## 🛠️ Roadmap
 
 Planned upgrades:
 
-- Multi-folder ingestion
-- Codebase RAG
-- Web UI interface
-- Streaming responses
-- Citation highlighting
-- GPU embedding acceleration
-- Kubernetes deployment
-- Agentic workflows
+• Inline citation highlighting  
+• Chunk scoring visualization  
+• Streaming token responses  
+• Multi-model switching  
+• Desktop packaging  
+• Kubernetes deployment  
 
 ---
 
-## 🏷 Topics
+## 🔬 Example Use Cases
 
-rag llm ollama mistral langchain local-llm private-ai vector-database embeddings offline-ai rag-runtime
-
----
-
-## 📜 License
-
-MIT (or your preferred license)
+• Patent querying  
+• Research summarization  
+• Architecture review  
+• Codebase knowledge search  
+• Offline enterprise AI  
 
 ---
 
-## ⚡ Positioning
+## 👤 Author
 
-This project sits at the intersection of:
+Manish Keshav Lachwani  
+AI Infrastructure • GPU Runtime Systems • Memory Orchestration • RAG Architectures  
 
-- LLM infrastructure runtimes
-- Private AI systems
-- Document intelligence platforms
-- Offline inference architectures
+GitHub: https://github.com/manishklach
 
-Complements GPU scheduling and memory orchestration research in adjacent repos.
+---
+
+## ⭐ Acknowledgements
+
+Built on:
+
+• LangChain  
+• ChromaDB  
+• Sentence Transformers  
+• Ollama  
+• Mistral LLM  
+• Gradio  
+
+---
+
+## 🚀 Quick Start
+
+ollama serve  
+ollama pull mistral  
+python ingest.py  
+python webui.py  
+
+Open browser → Ask questions → Get grounded answers.
+
+---
+
+Private AI. Local Intelligence. Zero Cloud.
